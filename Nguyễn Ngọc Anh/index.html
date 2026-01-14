@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Giới Thiệu Trường Bắc Thăng Long</title>
+    <script src="https://kit.fontawesome.com/ffd8d525d2.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        body{
+            line-height: 1.6;
+        }
+
+        header{
+            background: linear-gradient(135deg, #00b4db 0%, #0083b0);
+            color: #fff;
+            /* padding: 40px 20px; */
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header img{
+            height: 30%;
+            width: 100%;
+        }
+
+        .banner {
+            background: linear-gradient(to right, #e0f7ff, #b3e5fc);
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .banner h2 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .slogan {
+            background: #f0f8ff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid #00b4db;
+        }
+        
+        .slogan p {
+            font-size: 1.3em;
+            color: #555;
+            font-style: italic;
+        }
+
+        .main-content {
+            background: linear-gradient(135deg, #ffa726 0%, #fb8c00 100%);
+            padding: 50px 20px;
+        }
+        
+        .content-title {
+            text-align: center;
+            color: white;
+            font-size: 2em;
+            margin-bottom: 40px;
+        }
+        
+        .content-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .content-item {
+            background: #fff3e0;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .content-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .content-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .content-item h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        
+        .content-item p {
+            color: #666;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #ec407a 0%, #d81b60 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        
+        footer h3 {
+            margin: 5px 0;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .banner h2 {
+                font-size: 1.5em;
+            }
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- PHẦN ĐẦU TRANG (Header) -->
+
+    <header>
+        <img src="https://scontent.fhan14-3.fna.fbcdn.net/v/t39.30808-6/485754054_1150102120245534_4533884458829077972_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=86c6b0&_nc_ohc=TqNtw-yd12UQ7kNvwGd8Kjx&_nc_oc=Adn0w-quibg7V5r9EEWiaJJYDSkO7qI0Pt5hBpZP04G_ENu5K2r3vP5HOTatvhh6G10lYFbo_NLhUS79wb4f_7yL&_nc_zt=23&_nc_ht=scontent.fhan14-3.fna&_nc_gid=YZ2N7GOsfPHeWlo6z8zKAw&oh=00_AfoZEjBUJ4Rz5KHOnviymMOisL-n6KbdKwbcGPr14E2WCQ&oe=696DA614" alt="">
+        <h1>TRƯỜNG THPT BẮC THĂNG LONG</h1>
+    </header>
+
+    <div class="banner">
+        <h2>🎨 Nơi Khơi Dậy Đam Mê - Phát Triển Tài Năng 🎭</h2>
+    </div>
+
+    <div class="slogan">
+        <p>Khẩu hiệu: **Tri thức - Sáng tạo - Hội nhập**</p>
+    </div>
+
+    <!-- PHẦN NỘI DUNG CHÍNH (Main Content) -->
+    <div class="main-content">
+        <h2 class="content-title">CÁC CÂU LẠC BỘ TIÊU BIỂU</h2>
+
+        <div class="content-grid">
+        <!-- Câu lạc bộ Âm nhạc -->
+            <div class="content-item">
+                <img src="https://i.pinimg.com/736x/9c/6c/f4/9c6cf4fb3633780eb92269fefa53f80d.jpg" alt="???">
+                <h3>CLB Âm nhạc (Music Club)</h3>
+                <p>Nơi các bạn học sinh có đam mê ca hát, chơi nhạc cụ giao lưu và phát triển tài năng âm nhạc của mình.
+                </p>
+                </div>
+
+        <!-- Câu lạc bộ Mỹ thuật -->
+                <div class="content-item">
+                    <img src="https://i.pinimg.com/1200x/32/76/ca/3276ca49f8b252d4e1ef1167f5753110.jpg" alt="???">
+                <h3>CLB Mỹ thuật (Art Club)</h3>
+                <p>Dành cho những tâm hồn yêu nghệ thuật vẽ tranh, thiết kế đồ họa. Cùng nhau tạo nên những tác phẩm
+                    sáng tạo.</p>
+                    </div>
+            
+
+        <!-- Câu lạc bộ Diễn xuất -->
+                <div class="content-item">
+                    <img src="https://i.pinimg.com/736x/4b/97/77/4b977785acf39e17ec0bb69ca9338bab.jpg" alt="???">
+                <h3>CLB Diễn xuất (Drama Club)</h3>
+                <p>Phát triển kỹ năng sân khấu, tự tin trước đám đông và tham gia các vở kịch do trường tổ chức.</p>
+                    </div>
+
+        <!-- Câu lạc bộ Tình nguyện -->
+                <div class="content-item">
+                    <img src="https://i.pinimg.com/1200x/1b/d5/cc/1bd5cc0e73814f1c9cf53414fa0baa09.jpg" alt="???">
+                <h3>CLB Tình nguyện (Volunteer Club)</h3>
+                <p>Cùng nhau đóng góp cho cộng đồng qua các hoạt động xã hội ý nghĩa, lan tỏa yêu thương.</p>
+                </div>
+        </div>
+    </div>
+
+    <!-- PHẦN CUỐI TRANG (Footer) -->
+    <footer>
+        <h3>Người thực hiện: **Nguyễn Ngọc Anh, lớp 12A5** | Liên hệ: contact@bacthanglong.edu.vn</h3>
+    </footer>
+
+</body>
+
+</html>
