@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battle Arena - Đấu Với AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial Black', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #7c2d12 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        .game-container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 20px;
+        }
+        
+        .game-header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+            border: 3px solid #fbbf24;
+        }
+        
+        .game-title {
+            color: #fbbf24;
+            font-size: 2.5em;
+            text-shadow: 0 0 20px #fbbf24;
+            margin-bottom: 10px;
+        }
+        
+        .players-info {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            border-left: 3px solid #fbbf24;
+            border-right: 3px solid #fbbf24;
+        }
+        
+        .player-panel {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .player-panel.player {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            margin-right: 10px;
+        }
+        
+        .player-panel.ai {
+            background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%);
+            margin-left: 10px;
+        }
+        
+        .player-name {
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .health-bar {
+            background: rgba(0, 0, 0, 0.5);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            border: 2px solid white;
+        }
+        
+        .health-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            color: white;
+            font-size: 0.9em;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(to bottom, #0f172a 0%, #1e293b 50%, #334155 100%);
+            border-left: 3px solid #fbbf24;
+            border-right: 3px solid #fbbf24;
+        }
+        
+        .game-controls {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 0 0 15px 15px;
+            border: 3px solid #fbbf24;
+            border-top: none;
+        }
+        
+        .controls-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .control-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .control-section h3 {
+            color: #fbbf24;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .control-keys {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .key-btn {
+            padding: 12px;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+            border: 2px solid #818cf8;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9em;
+        }
+        
+        .key-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.5);
+        }
+        
+        .key-btn:active {
+            transform: translateY(0);
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .game-btn {
+            padding: 15px 40px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.5);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            display: none;
+        }
+        
+        .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.5);
+        }
+        
+        .game-over-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .game-over-content {
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 20px;
+            border: 5px solid #fbbf24;
+            box-shadow: 0 0 50px rgba(251, 191, 36, 0.5);
+        }
+        
+        .game-over-content h2 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px currentColor;
+        }
+        
+        .game-over-content.victory h2 {
+            color: #10b981;
+        }
+        
+        .game-over-content.defeat h2 {
+            color: #ef4444;
+        }
+        
+        .game-over-content p {
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .hit-effect {
+            animation: shake 0.3s ease;
+        }
+        
+        @media (max-width: 968px) {
+            .players-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .player-panel.player, .player-panel.ai {
+                margin: 0;
+            }
+            
+            .controls-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            #gameCanvas {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">⚔️ BATTLE ARENA ⚔️</h1>
+        </div>
+        
+        <div class="players-info">
+            <div class="player-panel player" id="playerPanel">
+                <div class="player-name">🛡️ NGƯỜI CHƠI</div>
+                <div class="health-bar">
+                    <div class="health-fill" id="playerHealth" style="width: 100%">100 HP</div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div>⚡ Energy</div>
+                        <div id="playerEnergy">100</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>🗡️ Damage</div>
+                        <div id="playerDamage">15-25</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>🎯 Hits</div>
+                        <div id="playerHits">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="player-panel ai" id="aiPanel">
+                <div class="player-name">🤖 AI FIGHTER</div>
+                <div class="health-bar">
+                    <div class="health-fill" id="aiHealth" style="width: 100%">100 HP</div>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div>⚡ Energy</div>
+                        <div id="aiEnergy">100</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>🗡️ Damage</div>
+                        <div id="aiDamage">10-20</div>
+                    </div>
+                    <div class="stat-item">
+                        <div>🎯 Hits</div>
+                        <div id="aiHits">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <div class="game-controls">
+            <div class="controls-layout">
+                <div class="control-section">
+                    <h3>⌨️ Điều Khiển Người Chơi</h3>
+                    <div class="control-keys">
+                        <button class="key-btn" onmousedown="playerAction('moveLeft')" onmouseup="stopPlayerAction()">← A<br>Di chuyển trái</button>
+                        <button class="key-btn" onmousedown="playerAction('block')" onmouseup="stopPlayerAction()">↑ W<br>Phòng thủ</button>
+                        <button class="key-btn" onmousedown="playerAction('moveRight')" onmouseup="stopPlayerAction()">→ D<br>Di chuyển phải</button>
+                        <button class="key-btn" onclick="playerAction('punch')">👊 J<br>Đấm</button>
+                        <button class="key-btn" onclick="playerAction('kick')">🦶 K<br>Đá</button>
+                        <button class="key-btn" onclick="playerAction('special')">💥 L<br>Đặc biệt</button>
+                    </div>
+                </div>
+                
+                <div class="control-section">
+                    <h3>🤖 AI Behavior</h3>
+                    <p style="color: white; font-size: 0.9em; line-height: 1.6;">
+                        AI sẽ tự động:<br>
+                        • Tấn công khi bạn ở gần<br>
+                        • Phòng thủ khi máu thấp<br>
+                        • Di chuyển chiến thuật<br>
+                        • Sử dụng combo đặc biệt
+                    </p>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="game-btn start-btn" id="startBtn" onclick="startGame()">🎮 BẮT ĐẦU CHIẾN ĐẤU</button>
+                <button class="game-btn reset-btn" id="resetBtn" onclick="resetGame()">🔄 CHƠI LẠI</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="game-over-screen" id="gameOverScreen">
+        <div class="game-over-content" id="gameOverContent">
+            <h2 id="gameOverTitle">VICTORY!</h2>
+            <p id="gameOverText">Bạn đã đánh bại AI!</p>
+            <button class="game-btn start-btn" onclick="resetGame()">🔄 CHƠI LẠI</button>
+        </div>
+    </div>
+    
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Game state
+        let gameRunning = false;
+        let animationId;
+        
+        // Player
+        const player = {
+            x: 150,
+            y: 300,
+            width: 50,
+            height: 80,
+            health: 100,
+            maxHealth: 100,
+            energy: 100,
+            maxEnergy: 100,
+            speed: 5,
+            hits: 0,
+            isBlocking: false,
+            isAttacking: false,
+            movingLeft: false,
+            movingRight: false,
+            color: '#3b82f6'
+        };
+        
+        // AI
+        const ai = {
+            x: canvas.width - 200,
+            y: 300,
+            width: 50,
+            height: 80,
+            health: 100,
+            maxHealth: 100,
+            energy: 100,
+            maxEnergy: 100,
+            speed: 3,
+            hits: 0,
+            isBlocking: false,
+            isAttacking: false,
+            color: '#ef4444',
+            aiTimer: 0,
+            aiAction: 'idle',
+            aiCooldown: 0
+        };
+        
+        // Particles for effects
+        let particles = [];
+        
+        // AI Decision making
+        function updateAI() {
+            if (!gameRunning) return;
+            
+            ai.aiTimer++;
+            ai.aiCooldown--;
+            
+            const distance = Math.abs(player.x - ai.x);
+            
+            // AI strategy
+            if (ai.aiCooldown <= 0) {
+                // Phòng thủ khi máu thấp
+                if (ai.health < 30) {
+                    ai.isBlocking = Math.random() > 0.3;
+                } else {
+                    ai.isBlocking = Math.random() > 0.8;
+                }
+                
+                // Di chuyển chiến thuật
+                if (distance > 150) {
+                    // Tiến lại gần
+                    if (player.x > ai.x) {
+                        ai.x += ai.speed;
+                    } else {
+                        ai.x -= ai.speed;
+                    }
+                } else if (distance < 100) {
+                    // Lùi lại nếu quá gần
+                    if (Math.random() > 0.5) {
+                        if (player.x > ai.x) {
+                            ai.x -= ai.speed;
+                        } else {
+                            ai.x += ai.speed;
+                        }
+                    }
+                }
+                
+                // Tấn công
+                if (distance < 120 && Math.random() > 0.6) {
+                    const attackType = Math.random();
+                    if (attackType > 0.7 && ai.energy >= 30) {
+                        aiSpecialAttack();
+                    } else if (attackType > 0.4) {
+                        aiKick();
+                    } else {
+                        aiPunch();
+                    }
+                    ai.aiCooldown = 30 + Math.random() * 40;
+                }
+            }
+            
+            // Regenerate energy
+            if (ai.energy < ai.maxEnergy) {
+                ai.energy += 0.3;
+            }
+            
+            // Giới hạn vị trí
+            ai.x = Math.max(50, Math.min(canvas.width - ai.width - 50, ai.x));
+        }
+        
+        // AI Attacks
+        function aiPunch() {
+            if (ai.energy >= 10) {
+                ai.isAttacking = true;
+                ai.energy -= 10;
+                
+                const distance = Math.abs(player.x - ai.x);
+                if (distance < 100 && !player.isBlocking) {
+                    const damage = 10 + Math.floor(Math.random() * 11);
+                    player.health = Math.max(0, player.health - damage);
+                    ai.hits++;
+                    createHitEffect(player.x + player.width/2, player.y + player.height/2, '#ef4444');
+                    shakeElement('playerPanel');
+                }
+                
+                setTimeout(() => { ai.isAttacking = false; }, 300);
+            }
+        }
+        
+        function aiKick() {
+            if (ai.energy >= 15) {
+                ai.isAttacking = true;
+                ai.energy -= 15;
+                
+                const distance = Math.abs(player.x - ai.x);
+                if (distance < 110 && !player.isBlocking) {
+                    const damage = 15 + Math.floor(Math.random() * 11);
+                    player.health = Math.max(0, player.health - damage);
+                    ai.hits++;
+                    createHitEffect(player.x + player.width/2, player.y + player.height/2, '#f97316');
+                    shakeElement('playerPanel');
+                }
+                
+                setTimeout(() => { ai.isAttacking = false; }, 400);
+            }
+        }
+        
+        function aiSpecialAttack() {
+            if (ai.energy >= 30) {
+                ai.isAttacking = true;
+                ai.energy -= 30;
+                
+                const distance = Math.abs(player.x - ai.x);
+                if (distance < 150 && !player.isBlocking) {
+                    const damage = 25 + Math.floor(Math.random() * 16);
+                    player.health = Math.max(0, player.health - damage);
+                    ai.hits++;
+                    createHitEffect(player.x + player.width/2, player.y + player.height/2, '#fbbf24');
+                    createExplosion(player.x + player.width/2, player.y + player.height/2);
+                    shakeElement('playerPanel');
+                }
+                
+                setTimeout(() => { ai.isAttacking = false; }, 500);
+            }
+        }
+        
+        // Player Actions
+        let continuousAction = null;
+        
+        function playerAction(action) {
+            if (!gameRunning) return;
+            
+            if (action === 'moveLeft') {
+                player.movingLeft = true;
+                continuousAction = setInterval(() => {
+                    player.x -= player.speed;
+                    player.x = Math.max(50, player.x);
+                }, 16);
+            } else if (action === 'moveRight') {
+                player.movingRight = true;
+                continuousAction = setInterval(() => {
+                    player.x += player.speed;
+                    player.x = Math.min(canvas.width - player.width - 50, player.x);
+                }, 16);
+            } else if (action === 'block') {
+                player.isBlocking = true;
+            } else if (action === 'punch' && player.energy >= 10) {
+                player.isAttacking = true;
+                player.energy -= 10;
+                
+                const distance = Math.abs(player.x - ai.x);
+                if (distance < 100 && !ai.isBlocking) {
+                    const damage = 15 + Math.floor(Math.random() * 11);
+                    ai.health = Math.max(0, ai.health - damage);
+                    player.hits++;
+                    createHitEffect(ai.x + ai.width/2, ai.y + ai.height/2, '#3b82f6');
+                    shakeElement('aiPanel');
+                }
+                
+                setTimeout(() => { player.isAttacking = false; }, 300);
+            } else if (action === 'kick' && player.energy >= 15) {
+                player.isAttacking = true;
+                player.energy -= 15;
+                
+                const distance = Math.abs(player.x - ai.x);
+                if (distance < 110 && !ai.isBlocking) {
+                    const damage = 20 + Math.floor(Math.random() * 11);
+                    ai.health = Math.max(0, ai.health - damage);
+                    player.hits++;
+                    createHitEffect(ai.x + ai.width/2, ai.y + ai.height/2, '#10b981');
+                    shakeElement('aiPanel');
+                }
+                
+                setTimeout(() => { player.isAttacking = false; }, 400);
+            } else if (action === 'special' && player.energy >= 30) {
+                player.isAttacking = true;
+                player.energy -= 30;
+                
+                const distance = Math.abs(player.x - ai.x);
+                if (distance < 150 && !ai.isBlocking) {
+                    const damage = 30 + Math.floor(Math.random() * 16);
+                    ai.health = Math.max(0, ai.health - damage);
+                    player.hits++;
+                    createHitEffect(ai.x + ai.width/2, ai.y + ai.height/2, '#a855f7');
+                    createExplosion(ai.x + ai.width/2, ai.y + ai.height/2);
+                    shakeElement('aiPanel');
+                }
+                
+                setTimeout(() => { player.isAttacking = false; }, 500);
+            }
+            
+            updateUI();
+        }
+        
+        function stopPlayerAction() {
+            player.movingLeft = false;
+            player.movingRight = false;
+            player.isBlocking = false;
+            if (continuousAction) {
+                clearInterval(continuousAction);
+                continuousAction = null;
+            }
+        }
+        
+        // Keyboard controls
+        const keys = {};
+        
+        document.addEventListener('keydown', (e) => {
+            if (!gameRunning) return;
+            keys[e.key.toLowerCase()] = true;
+            
+            if (e.key.toLowerCase() === 'a' && !player.movingLeft) {
+                playerAction('moveLeft');
+            } else if (e.key.toLowerCase() === 'd' && !player.movingRight) {
+                playerAction('moveRight');
+            } else if (e.key.toLowerCase() === 'w') {
+                playerAction('block');
+            } else if (e.key.toLowerCase() === 'j') {
+                playerAction('punch');
+            } else if (e.key.toLowerCase() === 'k') {
+                playerAction('kick');
+            } else if (e.key.toLowerCase() === 'l') {
+                playerAction('special');
+            }
+        });
+        
+        document.addEventListener('keyup', (e) => {
+            keys[e.key.toLowerCase()] = false;
+            
+            if (e.key.toLowerCase() === 'a' || e.key.toLowerCase() === 'd' || e.key.toLowerCase() === 'w') {
+                stopPlayerAction();
+            }
+        });
+        
+        // Visual effects
+        function createHitEffect(x, y, color) {
+            for (let i = 0; i < 15; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 0.5) * 8,
+                    life: 30,
+                    color: color,
+                    size: 3 + Math.random() * 3
+                });
+            }
+        }
+        
+        function createExplosion(x, y) {
+            for (let i = 0; i < 30; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: (Math.random() - 0.5) * 12,
+                    life: 40,
+                    color: `hsl(${Math.random() * 60 + 20}, 100%, 50%)`,
+                    size: 4 + Math.random() * 4
+                });
+            }
+        }
+        
+        function shakeElement(id) {
+            const element = document.getElementById(id);
+            element.classList.add('hit-effect');
+            setTimeout(() => {
+                element.classList.remove('hit-effect');
+            }, 300);
+        }
+        
+        // Draw functions
+        function drawCharacter(char, isPlayer) {
+            // Body
+            ctx.fillStyle = char.color;
+            if (char.isBlocking) {
+                ctx.globalAlpha = 0.7;
+            }
+            ctx.fillRect(char.x, char.y, char.width, char.height);
+            ctx.globalAlpha = 1;
+            
+            // Head
+            ctx.fillStyle = '#fbbf24';
+            ctx.beginPath();
+            ctx.arc(char.x + char.width/2, char.y - 20, 25, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Eyes
+            ctx.fillStyle = '#000';
+            ctx.beginPath();
+            ctx.arc(char.x + char.width/2 - 10, char.y - 25, 4, 0, Math.PI * 2);
+            ctx.arc(char.x + char.width/2 + 10, char.y - 25, 4, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Shield when blocking
+            if (char.isBlocking) {
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.arc(char.x + char.width/2, char.y + char.height/2, 50, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            
+            // Attack effect
+            if (char.isAttacking) {
+                ctx.fillStyle = 'rgba(255, 255, 0, 0.5)';
+                const attackX = isPlayer ? char.x + char.width : char.x - 30;
+                ctx.fillRect(attackX, char.y + 20, 30, 15);
+            }
+            
+            // Health bar above character
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+            ctx.fillRect(char.x - 10, char.y - 50, char.width + 20, 8);
+            const healthWidth = ((char.health / char.maxHealth) * (char.width + 20));
+            ctx.fillStyle = char.health > 50 ? '#10b981' : char.health > 25 ? '#f59e0b' : '#ef4444';
+            ctx.fillRect(char.x - 10, char.y - 50, healthWidth, 8);
+        }
+        
+        function drawParticles() {
+            particles.forEach((p, index) => {
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.life / 40;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+                
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life--;
+                
+                if (p.life <= 0) {
+                    particles.splice(index, 1);
+                }
+            });
+        }
+        
+        function drawArena() {
+            // Grid floor
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.2)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i, canvas.height);
+                ctx.stroke();
+            }
+            for (let i = 0; i < canvas.height; i += 50) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+            
+            // Center line
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([10, 10]);
+            ctx.beginPath();
+            ctx.moveTo(canvas.width/2, 0);
+            ctx.lineTo(canvas.width/2, canvas.height);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+        
+        // Update UI
+        function updateUI() {
+            document.getElementById('playerHealth').style.width = (player.health / player.maxHealth * 100) + '%';
+            document.getElementById('playerHealth').textContent = Math.floor(player.health) + ' HP';
+            document.getElementById('playerEnergy').textContent = Math.floor(player.energy);
+            document.getElementById('playerHits').textContent = player.hits;
+            
+            document.getElementById('aiHealth').style.width = (ai.health / ai.maxHealth * 100) + '%';
+            document.getElementById('aiHealth').textContent = Math.floor(ai.health) + ' HP';
+            document.getElementById('aiEnergy').textContent = Math.floor(ai.energy);
+            document.getElementById('aiHits').textContent = ai.hits;
+        }
+        
+        // Game loop
+        function gameLoop() {
+            if (!gameRunning) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Background
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#0f172a');
+            gradient.addColorStop(0.5, '#1e293b');
+            gradient.addColorStop(1, '#334155');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            drawArena();
+            drawCharacter(player, true);
+            drawCharacter(ai, false);
+            drawParticles();
+            
+            // Update AI
+            updateAI();
+            
+            // Regenerate player energy
+            if (player.energy < player.maxEnergy) {
+                player.energy += 0.2;
+            }
+            
+            updateUI();
+            
+            // Check win/lose
+            if (player.health <= 0) {
+                endGame(false);
+                return;
+            }
+            if (ai.health <= 0) {
+                endGame(true);
+                return;
+            }
+            
+            animationId = requestAnimationFrame(gameLoop);
+        }
+        
+        // Start game
+        function startGame() {
+            if (!gameRunning) {
+                gameRunning = true;
+                player.health = player.maxHealth;
+                player.energy = player.maxEnergy;
+                player.hits = 0;
+                player.x = 150;
+                
+                ai.health = ai.maxHealth;
+                ai.energy = ai.maxEnergy;
+                ai.hits = 0;
+                ai.x = canvas.width - 200;
+                ai.aiCooldown = 60;
+                
+                particles = [];
+                
+                document.getElementById('startBtn').style.display = 'none';
+                document.getElementById('resetBtn').style.display = 'inline-block';
+                document.getElementById('gameOverScreen').style.display = 'none';
+                
+                updateUI();
+                gameLoop();
+            }
+        }
+        
+        // End game
+        function endGame(victory) {
+            gameRunning = false;
+            stopPlayerAction();
+            
+            const screen = document.getElementById('gameOverScreen');
+            const content = document.getElementById('gameOverContent');
+            const title = document.getElementById('gameOverTitle');
+            const text = document.getElementById('gameOverText');
+            
+            if (victory) {
+                content.className = 'game-over-content victory';
+                title.textContent = '🏆 CHIẾN THẮNG!';
+                text.textContent = `Bạn đã đánh bại AI với ${player.hits} đòn tấn công!`;
+            } else {
+                content.className = 'game-over-content defeat';
+                title.textContent = '💀 THẤT BẠI!';
+                text.textContent = `AI đã đánh bại bạn với ${ai.hits} đòn tấn công!`;
+            }
+            
+            screen.style.display = 'flex';
+        }
+        
+        // Reset game
+        function resetGame() {
+            if (animationId) {
+                cancelAnimationFrame(animationId);
+            }
+            gameRunning = false;
+            stopPlayerAction();
+            
+            player.health = player.maxHealth;
+            player.energy = player.maxEnergy;
+            player.hits = 0;
+            player.x = 150;
+            player.isBlocking = false;
+            player.isAttacking = false;
+            
+            ai.health = ai.maxHealth;
+            ai.energy = ai.maxEnergy;
+            ai.hits = 0;
+            ai.x = canvas.width - 200;
+            ai.isBlocking = false;
+            ai.isAttacking = false;
+            ai.aiCooldown = 60;
+            
+            particles = [];
+            
+            document.getElementById('startBtn').style.display = 'inline-block';
+            document.getElementById('resetBtn').style.display = 'none';
+            document.getElementById('gameOverScreen').style.display = 'none';
+            
+            updateUI();
+            
+            // Draw initial scene
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#0f172a');
+            gradient.addColorStop(0.5, '#1e293b');
+            gradient.addColorStop(1, '#334155');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawArena();
+            drawCharacter(player, true);
+            drawCharacter(ai, false);
+        }
+        
+        // Initialize
+        updateUI();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        gradient.addColorStop(0, '#0f172a');
+        gradient.addColorStop(0.5, '#1e293b');
+        gradient.addColorStop(1, '#334155');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawArena();
+        player.y = canvas.height - player.height - 50;
+        ai.y = canvas.height - ai.height - 50;
+        drawCharacter(player, true);
+        drawCharacter(ai, false);
+    </script>
+</body>
+</html>

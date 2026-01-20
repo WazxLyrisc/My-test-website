@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkour Runner - Endless Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1 class="game-title">🏃‍♂️ PARKOUR RUNNER</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <div class="stat-label">Điểm</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Kỷ Lục</div>
+                    <div class="stat-value" id="highScore">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas"></canvas>
+        
+        <div class="game-over-screen" id="gameOverScreen">
+            <h2>GAME OVER!</h2>
+            <div class="final-score">Điểm: <span id="finalScore">0</span></div>
+            <button class="control-btn start-btn" onclick="restartGame()">🔄 CHƠI LẠI</button>
+        </div>
+        
+        <div class="game-controls">
+            <button class="control-btn start-btn" id="startBtn" onclick="startGame()">🎮 BẮT ĐẦU</button>
+            <button class="control-btn restart-btn" id="restartBtn" onclick="restartGame()">🔄 CHƠI LẠI</button>
+            <div class="instructions">
+                ⌨️ Nhấn <strong>SPACE</strong> hoặc <strong>CLICK</strong> để nhảy | Né chướng ngại vật để ghi điểm!
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js">
+    </script>
+</body>
+</html>

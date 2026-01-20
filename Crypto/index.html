@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoExchange - Sàn Giao Dịch Tiền Ảo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 CryptoExchange</h1>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Tổng Vốn Hóa</div>
+                    <div class="stat-value" id="marketCap">$2.5T</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Khối Lượng 24h</div>
+                    <div class="stat-value" id="volume24h">$125B</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">BTC Dominance</div>
+                    <div class="stat-value" id="btcDom">48.5%</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="crypto-list" id="cryptoList">
+                <h2>📊 Thị Trường</h2>
+            </div>
+            
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h2 class="chart-title" id="chartTitle">Bitcoin (BTC)</h2>
+                    <div class="timeframe-buttons">
+                        <button class="timeframe-btn" data-time="1h">1H</button>
+                        <button class="timeframe-btn active" data-time="24h">24H</button>
+                        <button class="timeframe-btn" data-time="7d">7D</button>
+                        <button class="timeframe-btn" data-time="30d">30D</button>
+                    </div>
+                </div>
+                <canvas id="priceChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="trading-panel">
+            <div class="trade-box buy">
+                <h3>🟢 MUA</h3>
+                <div class="input-group">
+                    <label>Số lượng</label>
+                    <input type="number" id="buyAmount" placeholder="0.00" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Giá (USD)</label>
+                    <input type="number" id="buyPrice" placeholder="0.00" readonly>
+                </div>
+                <div class="input-group">
+                    <label>Tổng</label>
+                    <input type="number" id="buyTotal" placeholder="0.00" readonly>
+                </div>
+                <button class="trade-btn buy-btn" onclick="executeTrade('buy')">MUA NGAY</button>
+            </div>
+            
+            <div class="trade-box sell">
+                <h3>🔴 BÁN</h3>
+                <div class="input-group">
+                    <label>Số lượng</label>
+                    <input type="number" id="sellAmount" placeholder="0.00" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Giá (USD)</label>
+                    <input type="number" id="sellPrice" placeholder="0.00" readonly>
+                </div>
+                <div class="input-group">
+                    <label>Tổng</label>
+                    <input type="number" id="sellTotal" placeholder="0.00" readonly>
+                </div>
+                <button class="trade-btn sell-btn" onclick="executeTrade('sell')">BÁN NGAY</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>
